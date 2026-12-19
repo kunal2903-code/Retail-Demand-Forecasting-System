@@ -53,6 +53,7 @@ The exported model supplied with this project is a **Random Forest regression pi
 
 ## 🏗️ Project Structure
 
+```bash
 Retail-Demand-Forecasting/
 │
 ├── main.py
@@ -74,6 +75,7 @@ Retail-Demand-Forecasting/
 │ └── script.js
 │
 └── venv/ # Local virtual environment (do not upload)
+```
 
 Keep `main.py` and `demand_forecasting_model.pkl` in the same directory. The notebook and dataset are used for model development; the running web application needs the backend file and exported model.
 

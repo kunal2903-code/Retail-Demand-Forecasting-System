@@ -2,7 +2,7 @@
 
 ## 🚀 Live Demo
 
-**Live Application:** `PASTE_YOUR_RENDER_URL_HERE`
+**Live Application:** [Retail Demand Forecasting System](https://retail-demand-forecasting-system-n1p0.onrender.com)
 
 > Replace the placeholder above with your deployed Render URL after deployment.
 
@@ -53,16 +53,27 @@ The exported model supplied with this project is a **Random Forest regression pi
 
 ## 🏗️ Project Structure
 
-```text
 Retail-Demand-Forecasting/
 │
 ├── main.py
 ├── demand_forecasting_model.pkl
-├── demand_forecasting.csv
-├── demand_forecasting_organized.ipynb
+├── requirements.txt
 ├── README.md
-└── venv/                         # Local virtual environment (do not upload)
-```
+├── .python-version
+├── .gitignore
+│
+├── datasets/
+│ └── demand_forecasting.csv
+│
+├── notebooks/
+│ └── demand_forecasting_organized.ipynb
+│
+├── static/
+│ ├── index.html
+│ ├── style.css
+│ └── script.js
+│
+└── venv/ # Local virtual environment (do not upload)
 
 Keep `main.py` and `demand_forecasting_model.pkl` in the same directory. The notebook and dataset are used for model development; the running web application needs the backend file and exported model.
 
@@ -129,25 +140,25 @@ python -m uvicorn main:app --reload
 
 ## 🔌 API Endpoints
 
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/` | Displays the web application. |
-| `GET` | `/health` | Checks whether the server and model are ready. |
-| `GET` | `/options` | Returns available Store IDs, SKU IDs, and Categories for the dropdowns. |
-| `POST` | `/predict` | Returns the predicted sales quantity for the supplied inputs. |
-| `GET` | `/docs` | Opens FastAPI's interactive API documentation. |
+| Method | Endpoint   | Description                                                             |
+| ------ | ---------- | ----------------------------------------------------------------------- |
+| `GET`  | `/`        | Displays the web application.                                           |
+| `GET`  | `/health`  | Checks whether the server and model are ready.                          |
+| `GET`  | `/options` | Returns available Store IDs, SKU IDs, and Categories for the dropdowns. |
+| `POST` | `/predict` | Returns the predicted sales quantity for the supplied inputs.           |
+| `GET`  | `/docs`    | Opens FastAPI's interactive API documentation.                          |
 
 ### Prediction Input
 
 The `/predict` endpoint expects these fields:
 
-| Field | Type | Description |
-|---|---|---|
-| `store_id` | String | Store identifier. |
-| `sku_id` | String | Product/SKU identifier. |
-| `category` | String | Product category. |
-| `month` | Integer | Forecast month from 1 to 12. |
-| `year` | Integer | Forecast year from 2000 to 2100. |
+| Field      | Type    | Description                      |
+| ---------- | ------- | -------------------------------- |
+| `store_id` | String  | Store identifier.                |
+| `sku_id`   | String  | Product/SKU identifier.          |
+| `category` | String  | Product category.                |
+| `month`    | Integer | Forecast month from 1 to 12.     |
+| `year`     | Integer | Forecast year from 2000 to 2100. |
 
 ### Example Request
 
